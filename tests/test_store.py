@@ -36,3 +36,11 @@ def test_get_missing_raises(store):
     s, _ = store
     with pytest.raises(KeyError):
         s.get("nope")
+
+
+def test_search_matches_whole_word_tags(store):
+    s, _ = store
+    s.add("a", "1", ["agent"])
+    # "gen" is a substring of "agent" but not a whole tag word
+    assert s.search("gen") == []
+    assert s.search("agent") == ["a"]

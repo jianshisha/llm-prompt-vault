@@ -38,7 +38,8 @@ class PromptStore:
         q = query.lower()
         results = []
         for name, p in self._data["prompts"].items():
-            if q in name.lower() or q in p["content"].lower() or q in " ".join(p["tags"]).lower():
+            tags = {t.lower() for t in p["tags"]}
+            if q in name.lower() or q in p["content"].lower() or q in tags:
                 results.append(name)
         return sorted(results)
 
