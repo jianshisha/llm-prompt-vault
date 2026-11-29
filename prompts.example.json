@@ -1,0 +1,12 @@
+{
+  "prompts": {
+    "system-agent": {
+      "content": "You are a concise, direct assistant. Answer the question at hand without filler.",
+      "tags": ["system", "agent"]
+    },
+    "summarizer": {
+      "content": "Summarize the following text in 3 bullet points, preserving key facts and citations.",
+      "tags": ["summarization"]
+    }
+  }
+}
