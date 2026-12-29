@@ -46,6 +46,45 @@ store.add("summarizer", "Summarize in 3 bullet points.", ["summarization"])
 print(store.search("summar"))
 ```
 
+## Examples
+
+### Keep a JSON response contract with the prompt
+
+Run these commands in a new directory. The CLI writes `prompts.json` in the
+current directory, and adding the same name again replaces its contents.
+
+```bash
+pvault add ticket-v1 -t support system -c 'Choose shipping or returns. Reply with JSON only, e.g. {"topic": "shipping", "urgent": false}.'
+pvault get ticket-v1
+pvault add ticket-v2 -t support system -c 'Choose shipping or returns. Return JSON with keys topic and urgent (boolean).'
+pvault list -t support
+```
+
+`get` prints the prompt text, not the tags or the full record.
+The second wording has its own name, so you can still retrieve both versions.
+The last command lists `ticket-v1` and `ticket-v2`.
+
+### Select few-shot examples by topic
+
+Store each example separately. An exact tag filter lets you reuse just the
+relevant examples without pulling in unrelated tickets.
+
+```python
+from prompt_vault.store import PromptStore
+
+store = PromptStore("examples.json")
+store.add("return-1", "Q: Can I return a gift?\nA: Ask for the gift receipt.", ["returns"])
+store.add("return-2", "Q: My item arrived broken.\nA: Offer a replacement.", ["returns"])
+store.add("ship-1", "Q: Where is my order?\nA: Ask for the tracking number.", ["shipping"])
+
+examples = [store.get(name)["content"] for name in store.list(tag="returns")]
+prompt = "\n\n".join([*examples, "Q: The box arrived damaged. What now?\nA:"])
+print(prompt)
+```
+
+The two returns examples appear in name order before the new question.
+Both workflows prepare text locally; neither sends a request to a model.
+
 ## Layout
 
 ```
